@@ -71,7 +71,7 @@ if ($wmDir = opendir($gallery->app->watermarkDir)) {
 	while ($wmFile = readdir($wmDir)) {
 		$matches_ext = 0;
 		foreach ($extensions as $ext) {
-			if (eregi("\\.$ext$", $wmFile, $regs)) {
+			if (preg_match('~\.' . preg_quote($ext, '~') . '$~i', $wmFile, $regs)) {
 				$matches_ext = 1;
 			}
 		}

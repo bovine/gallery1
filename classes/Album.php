@@ -1691,7 +1691,7 @@ class Album {
 		}
 
 		if(empty($attrs['id']) && ! in_array($index, $usedIDs)) {
-			$attrs['id'] = "thumbnail_${index}";
+			$attrs['id'] = "thumbnail_{$index}";
 			$usedIDs[] = $index;
 		}
 

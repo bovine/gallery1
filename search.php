@@ -74,6 +74,7 @@ if (!empty($searchstring)) {
 	$searchstring = escapeEregChars($searchstring);
 	$searchstring = str_replace ("\\*", ".*", $searchstring);
 	$searchExpr = "{(<a [^<>]*{$searchstring}[^<>]*>)(.*(?=</a>))(</a>)|({$searchstring})}Usi";
+	$searchMatchExpr = "{".$searchstring."}i";
 	$searchRepl = '\1<b>\2\4</b>\3';
 
 	$uid = $gallery->user->getUid();
@@ -111,10 +112,10 @@ if (!empty($searchstring)) {
 		$searchSummary = $searchAlbum->fields['summary'];
 		$searchName = $searchAlbum->fields['name'];
 
-		$matchTitle = eregi("$searchstring", $searchTitle);
-		$matchDescription = eregi("$searchstring", $searchDescription);
-		$matchSummary = eregi("$searchstring", $searchSummary);
-		$matchName = eregi("$searchstring", $searchName);
+		$matchTitle = preg_match($searchMatchExpr, $searchTitle);
+		$matchDescription = preg_match($searchMatchExpr, $searchDescription);
+		$matchSummary = preg_match($searchMatchExpr, $searchSummary);
+		$matchName = preg_match($searchMatchExpr, $searchName);
 
 		if ($matchTitle || $matchDescription || $matchSummary | $matchName) {
 			$searchTitle = preg_replace($searchExpr, $searchRepl, $searchTitle); // cause search word to be bolded
@@ -163,7 +164,7 @@ if (!empty($searchstring)) {
 					}
 					$searchComment .= ": ".$comment->getCommentText();
 
-					if (eregi($searchstring, $searchComment)) {
+					if (preg_match($searchMatchExpr, $searchComment)) {
 						if (!$commentMatch) {
 							$commentText = gTranslate('core', "Matching Comments").":<br>";
 							$commentMatch = 1;
@@ -180,7 +181,7 @@ if (!empty($searchstring)) {
 			$extraFieldsText = '';
 			foreach ($searchAlbum->getExtraFields() as $field) {
 				$fieldValue=$searchAlbum->getExtraField($j, $field);
-				if (eregi($searchstring, $fieldValue)) {
+				if (preg_match($searchMatchExpr, $fieldValue)) {
 					$fieldValue = preg_replace($searchExpr, $searchRepl, $fieldValue);
 					$extraFieldsText .= "<b>$field:</b> $fieldValue<br><br>";
 					$extraFieldsMatch = 1;
@@ -190,12 +191,12 @@ if (!empty($searchstring)) {
 			/* Search through caption */
 			$searchCaption = gTranslate('core', "Caption: ") . $photo->getCaption();
 			$searchCaption .= $searchAlbum->getCaptionName($j);
-			$captionMatch = eregi($searchstring, $searchCaption);
+			$captionMatch = preg_match($searchMatchExpr, $searchCaption);
 
 			/* Search through keywords */
 			$searchKeywords = $photo->getKeywords();
 			if(!empty($searchKeywords)) {
-				$keywordMatch = eregi($searchstring, $searchKeywords);
+				$keywordMatch = preg_match($searchMatchExpr, $searchKeywords);
 			}
 			else {
 				$keywordMatch = false;
@@ -204,7 +205,7 @@ if (!empty($searchstring)) {
 			/* Search through imagename */
 			if(!empty($photo->image->name)) {
 				$searchName = $photo->image->name;
-				$nameMatch = eregi($searchstring, $searchName);
+				$nameMatch = preg_match($searchMatchExpr, $searchName);
 			}
 			else {
 				$nameMatch = false;

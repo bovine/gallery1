@@ -132,7 +132,7 @@ foreach ($constants as $key => $val) {
 			$val["value"] = $val["value"][0];
 		}
 
-		if (ereg("^(..*)\[.*\]$", $key, $matches)) {
+		if (preg_match('~^(..*)\[.*\]$~', $key, $matches)) {
 			unset($preserve[$key]);
 			$preserve[$matches[1]] = 1;
 			unset($onThisPage[$key]);
@@ -154,7 +154,7 @@ foreach ($constants as $key => $val) {
 		}
 
 		if (!isset($go_defaults)) {
-			if (ereg("^(..*)\[.*\]$", $key, $matches)) {
+			if (preg_match('~^(..*)\[.*\]$~', $key, $matches)) {
 				if (isset ($gallery->session->configForm->$key)) {
 					$val['value'] = $gallery->session->configForm->$key;
 				}
@@ -167,13 +167,6 @@ foreach ($constants as $key => $val) {
 			else if(isset($gallery->session->configForm->$key)) {
 				$val["value"] = $gallery->session->configForm->$key;
 
-			}
-			if (get_magic_quotes_gpc() && !isset($val['noStripSlash'])) {
-				if (is_array($val["value"])) {
-					$val["value"] = array_map("stripslashes", $val["value"]);
-				} else {
-					$val["value"] = stripslashes($val["value"]);
-				}
 			}
 		}
 

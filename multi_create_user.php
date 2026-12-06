@@ -75,7 +75,7 @@ if ($formaction == 'create') {
 
     if (!$errorCount) {
         // Simple test to see if it's a windows file
-        if (sizeof($users) == 1 and ereg("\r\n", $users[0])) {
+        if (sizeof($users) == 1 and preg_match("~\r\n~", $users[0])) {
             $users = explode("\r\n", $users[0]);
         }
         unlink($_FILES['membersfile']['tmp_name']);
@@ -111,12 +111,11 @@ if ($formaction == 'create') {
                 $total_added++;
                 if ($send_email && !empty($email)) {
                     processingMsg("- " . sprintf(_("Send email to %s"),$email));
-                    $msg = ereg_replace("!!PASSWORD!!", $password,
-                        ereg_replace("!!USERNAME!!", $uname,
-                        ereg_replace("!!FULLNAME!!", $fullname,
-                        ereg_replace("!!NEWPASSWORDLINK!!",
-                        $tmpUser->genRecoverPasswordHash(),
-                        welcome_email()))));
+                    $msg = str_replace(
+                        array("!!PASSWORD!!", "!!USERNAME!!", "!!FULLNAME!!", "!!NEWPASSWORDLINK!!"),
+                        array($password, $uname, $fullname, $tmpUser->genRecoverPasswordHash()),
+                        welcome_email()
+                    );
                     $logmsg = sprintf(_("New user '%s' has been registered by %s.  Gallery has sent a notification email to %s."),
                         $uname, $gallery->user->getUsername(), $email);
                     $logmsg2  = sprintf("New user '%s' has been registered by %s.  Gallery has sent a notification email to %s.",

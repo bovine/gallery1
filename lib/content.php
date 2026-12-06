@@ -888,7 +888,7 @@ function _getStyleSheetLink($filename, $skinname = '') {
 		$file = $sheetdefaultdomainname;
 	}
 	else {
-		$file = "${sheetdefaultname}.default";
+		$file = "{$sheetdefaultname}.default";
 	}
 
 	$url = getGalleryBaseUrl() ."/$file";

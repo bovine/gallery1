@@ -105,9 +105,6 @@ foreach ($defaults as $key => $val) {
 	if (!isset($go_defaults) && isset($gallery->session->configForm->$key)) {
 		$val["value"] = $gallery->session->configForm->$key;
 
-		if (get_magic_quotes_gpc()) {
-			$val["value"] = array_stripslashes($val["value"]);
-		}
 	}
 	// Protect quote characters to avoid screwing up HTML forms
 	$val["value"] = array_str_replace('"', "&quot;", $val["value"]);

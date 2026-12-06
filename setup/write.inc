@@ -100,13 +100,17 @@ if(fs_is_writable(GALLERY_CONFDIR . '/.htaccess')) {
 		$htaccess = file("php_value.template");
 		if ($fd = @fs_fopen($outfile, "a")) {
 			foreach ($htaccess as $line) {
-				if (!ereg('^#', $line)) {
+				if (!preg_match('~^#~', $line)) {
 					// Replace variables
-					// Example: Literal $GALLERY_URL -> real $GALLERY_URL via preg_replace /e
-					// modifier
-					// Avoids use of eval
+					// Example: Literal $GALLERY_URL -> configured value
 					// -Andy Lindeman (June 2008)
-					$line = preg_replace('/\$\{?([A-Za-z][A-Za-z0-9_]*)\}?/e', '$${1}', $line);
+					$line = preg_replace_callback(
+						'/\$\{?([A-Za-z][A-Za-z0-9_]*)\}?/',
+						function ($matches) {
+							return isset($GLOBALS[$matches[1]]) ? $GLOBALS[$matches[1]] : '';
+						},
+						$line
+					);
 				}
 			}
 			fclose($fd);
@@ -122,17 +126,21 @@ if(fs_is_writable(GALLERY_CONFDIR . '/.htaccess')) {
 			foreach ($htaccess as $line) {
 				// If the gallery is in the root directory, then we need to
 				// make sure the .htaccess doesn't end up with "RewriteBase \/".
-				if ($GALLERY_URL === '\\' && ereg('RewriteBase', $line)) {
+				if ($GALLERY_URL === '\\' && strpos($line, 'RewriteBase') !== false) {
 					continue;
 				}
 
-				if (!ereg('^#', $line)) {
+				if (!preg_match('~^#~', $line)) {
 					// Replace variables
-					// Example: Literal $GALLERY_URL -> real $GALLERY_URL via preg_replace /e
-					// modifier
-					// Avoids use of eval
+					// Example: Literal $GALLERY_URL -> configured value
 					// -Andy Lindeman (June 2008)
-					$line = preg_replace('/\$\{?([A-Za-z][A-Za-z0-9_]*)\}?/e', '$${1}', $line);
+					$line = preg_replace_callback(
+						'/\$\{?([A-Za-z][A-Za-z0-9_]*)\}?/',
+						function ($matches) {
+							return isset($GLOBALS[$matches[1]]) ? $GLOBALS[$matches[1]] : '';
+						},
+						$line
+					);
 					fwrite($fd, $line);
 				}
 			}

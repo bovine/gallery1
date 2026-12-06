@@ -37,7 +37,7 @@ class PostNuke_User extends Abstract_User {
 		* the quick and dirty approach of making sure that
 		* the uid is numeric.
 		*/
-		if (ereg("[^0-9]", $uid)) {
+		if (preg_match('~[^0-9]~', $uid)) {
 			$newuser = new NobodyUser();
 			foreach ($newuser as $k => $v) {
 				$this->$k = $v;

@@ -129,10 +129,6 @@ function gallery_mail($to, $subject, $msg, $logmsg, $hide_recipients = false, $f
 		$bcc[] = $gallery->app->adminEmail;
 	}
 
-	if (get_magic_quotes_gpc()) {
-		$msg = stripslashes($msg);
-	}
-
 	$gallery_mail = new htmlMimeMail();
 
 	$gallery_mail->setSubject($subject);
