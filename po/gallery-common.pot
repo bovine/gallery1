@@ -242,14 +242,6 @@ msgstr ""
 msgid "Display EXIF data?"
 msgstr ""
 
-#: ../includes/definitions/albumProperties.php:292
-msgid "Services"
-msgstr ""
-
-#: ../includes/definitions/albumProperties.php:296
-msgid "Which photo printing services<br>do you want to let visitors use?"
-msgstr ""
-
 #: ../includes/definitions/albumProperties.php:307
 msgid "Enable Ecards?"
 msgstr ""
@@ -440,10 +432,6 @@ msgstr ""
 
 #: ../includes/definitions/albumProperties.php:530
 msgid "Bonus to height of current microthumb (in px)?"
-msgstr ""
-
-#: ../includes/definitions/services.php:49
-msgid "mPUSH is a photo service that adds the ability to send thumbnail images to your, or a friend's, cellphone for a small fee."
 msgstr ""
 
 #: ../lib/album.php:228

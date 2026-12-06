@@ -39,7 +39,6 @@ if(! $gallery->user->canWriteToAlbum($gallery->album)) {
 list($nv_pairs, $extra_fields, $num_user_fields) =
 	getRequestVar(array('nv_pairs','extra_fields', 'num_user_fields'));
 
-include_once (dirname(__FILE__) . '/includes/definitions/services.php');
 include_once (dirname(__FILE__) . '/lib/setup.php');
 include_once (dirname(__FILE__) . '/js/sectionTabs.js.php');
 
@@ -86,7 +85,6 @@ if (getRequestVar('save')) {
 	$gallery->album->fields["cols"] = $cols;
 	$gallery->album->fields["fit_to_window"] = $fit_to_window;
 	$gallery->album->fields["use_fullOnly"] = $use_fullOnly;
-	$gallery->album->fields["print_photos"] = $print_photos;
 	$gallery->album->fields["use_exif"] = $use_exif;
 	$gallery->album->fields["display_clicks"] = $display_clicks;
 	$gallery->album->fields["item_owner_modify"] = $item_owner_modify;
