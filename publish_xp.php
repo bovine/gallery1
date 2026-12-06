@@ -356,7 +356,8 @@ if (!strcmp($cmd, "add-item")) {
 	else {
 		$name = $_FILES['userfile']['name'];
 		$file = $_FILES['userfile']['tmp_name'];
-		$tag = ereg_replace(".*\.([^\.]*)$", "\\1", $name);
+		preg_match('~.*\.([^\.]*)$~', $name, $tagMatches);
+		$tag = isset($tagMatches[1]) ? $tagMatches[1] : $name;
 		$tag = strtolower($tag);
 
 		if (!empty($name) && isXSSclean($name,0 )) {

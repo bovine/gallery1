@@ -151,10 +151,6 @@ foreach ($constants as $key => $val) {
 		$real = '';
         }
 
-	if (get_magic_quotes_gpc() && !isset($val['noStripSlash'])) {
-		$real = array_stripslashes($real);
-	}
-
 	$real = array_str_replace('"', '&quot;', $real);
 
 	if (isset($constants[$key]['eval'])) {
@@ -211,7 +207,7 @@ foreach ($constants as $key => $val) {
 		}
 
 		if (isset($constants[$key]['must-be-url'])) {
-			if (!ereg('^http', $real)) {
+			if (!preg_match('~^http~', $real)) {
 				$gallery->session->configData .= configError(sprintf(gTranslate('config', "%s: <b>%s</b> must be an absolute URL!"), $key, $real));
 				$error++;
 				continue;
@@ -445,9 +441,6 @@ foreach ($defaults as $key => $val) {
 		$error++;
 	}
 	elseif (isset($gallery->session->configForm->$key)) {
-		if (get_magic_quotes_gpc() && !isset($val['noStripSlash'])) {
-			$gallery->session->configForm->$key = array_stripslashes($gallery->session->configForm->$key);
-		}
 		// Protect quote characters to avoid screwing up HTML forms
 		$gallery->session->configForm->$key = array_str_replace('"', '&quot;', $gallery->session->configForm->$key);
 

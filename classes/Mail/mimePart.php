@@ -344,7 +344,7 @@ class Mail_mimePart {
         $escape = '=';
         $output = '';
 
-        while (list(, $line) = each($lines)) {
+        foreach ($lines as $line) {
 
             $line    = preg_split('||', $line, -1, PREG_SPLIT_NO_EMPTY);
             $linlen     = count($line);

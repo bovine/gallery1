@@ -28,17 +28,15 @@ class MySQL_Database extends Abstract_Database {
 	var $link;
 
 	function __construct($host, $uname, $pass, $dbname) {
-		$this->link = mysql_connect($host, $uname, $pass);
-		mysql_select_db($dbname, $this->link);
+		$this->link = mysqli_connect($host, $uname, $pass, $dbname);
 	}
 
 	function query($sql) {
-		return mysql_query($sql, $this->link);
+		return mysqli_query($this->link, $sql);
 	}
 
 	function fetch_row($results) {
-		$row = mysql_fetch_row($results);
-		return $row;
+		return mysqli_fetch_row($results);
 	}
 }
 ?>

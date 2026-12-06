@@ -715,7 +715,7 @@ for ($j = $startPhoto; $j < $totalPhotosToDisplay && $j < $startPhoto + $photosP
 						'content' => '<div class="g-vathumb">'.
 									 "<a href=\"$statsUrl\">". $statsAlbum->getThumbnailTag($photoIndex, $thumbSize) . "</a>" .
 									 '</div>',
-						'cellArgs' => array('class' => 'g-vathumb-cell', 'style' => "width: ${cellWidth}px; vertical-align: top")));
+						'cellArgs' => array('class' => 'g-vathumb-cell', 'style' => "width: {$cellWidth}px; vertical-align: top")));
 
 					//  Text Cell -->
 					$statsTable->addElement(array(

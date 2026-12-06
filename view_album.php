@@ -621,14 +621,14 @@ if ($numPhotos) {
 					if (($photo->isResized() && !$fullOnly) || !$viewFull) {
 						echo '<a href="'.
 						makeAlbumUrl($gallery->session->albumName, $image->name) .
-						"\">[${wr}x{$hr}${fsr}]</a>&nbsp;";
+						"\">[{$wr}x{$hr}{$fsr}]</a>&nbsp;";
 					}
 
 					if ($viewFull) {
 						echo '<a href="'.
 						makeAlbumUrl($gallery->session->albumName,
 						$image->name, array('full' => 1)) .
-						"\">[${wf}x${hf}${fsf}]</a>";
+						"\">[{$wf}x{$hf}{$fsf}]</a>";
 					}
 				}
 				else {

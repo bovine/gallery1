@@ -39,11 +39,11 @@ if (!in_array($frame, array('none', 'dots', 'solid')) &&
 }
 
 if($borderWidth > 0 && $borderColor != '') {
-    $dashedBorder = "border:${borderWidth}px dashed $borderColor";
-    $solidBorder =  "border:${borderWidth}px solid $borderColor";
+    $dashedBorder = "border:{$borderWidth}px dashed $borderColor";
+    $solidBorder =  "border:{$borderWidth}px solid $borderColor";
 }
 
-$style = "margin: 0 auto; width:${imageWidth}px; height:${imageHeight}px";
+$style = "margin: 0 auto; width:{$imageWidth}px; height:{$imageHeight}px";
 
 global $fitToWindow;
 $idImage	= isset($fitToWindow) ? 'id="galleryImageFrame"' : '';
@@ -58,11 +58,11 @@ switch ($frame) {
 
 	case "solid":
 		$width = $imageWidth + $borderWidth;
-		echo "<div class=\"g-photo\" $idImage style=\"$style; border: ${borderWidth}px solid $borderColor;\">$href_tag</div>";
+		echo "<div class=\"g-photo\" $idImage style=\"$style; border: {$borderWidth}px solid $borderColor;\">$href_tag</div>";
     break;
 
     case "dots":
-		echo "<div class=\"g-photo\" $idImage style=\"$style; border:${borderWidth}px dashed $borderColor;\">$href_tag</div>";
+		echo "<div class=\"g-photo\" $idImage style=\"$style; border:{$borderWidth}px dashed $borderColor;\">$href_tag</div>";
 	break;
 
     // use frames directory or fallback to none

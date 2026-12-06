@@ -271,7 +271,7 @@ function makeFormIntro($target, $attrList = array(), $urlargs = array()) {
 		}
 		list($key, $val) = explode("=", $arg);
 		if(in_array($key, $usedIDs)) {
-			$id = "${key}_${idCounter}";
+			$id = "{$key}_{$idCounter}";
 			$idCounter++;
 		}
 		else {
@@ -346,7 +346,7 @@ function showColorpicker($attrs = array(), $addCallBack = false, $updatePreview 
 	$html .= "\n<tr><td>$label </td>";
 	$html .= gInput('text', $name,'','cell', $attrs['value'], array('size' => 8, 'maxlength' => 7));
 	$html .= "\n\t<td id=\"mooDestination_$id\" width=\"20\" style=\"background-color: {$attrs['value'] }\"></td>";
-	$html .= "\n\t<td id=\"colorpicker_$id\">${imgColorpicker}</td>";
+	$html .= "\n\t<td id=\"colorpicker_$id\">{$imgColorpicker}</td>";
 	$html .= "\n</tr></table>\n";
 
 	return $html;
@@ -530,11 +530,11 @@ function gInput($type, $name, $label = null, $tableElement = false, $value = nul
 	}
 
 	if($multiInput) {
-		$html .= gButton('addField', gTranslate('common', "Add field"), "${id}obj.newField()");
-		$html .= "\n<div id=\"${id}_multiInputContainer\"></div>\n\n";
+		$html .= gButton('addField', gTranslate('common', "Add field"), "{$id}obj.newField()");
+		$html .= "\n<div id=\"{$id}_multiInputContainer\"></div>\n\n";
 
 		$html .= '<script language="JavaScript" type="text/javascript">';
-		$html .= "\n\tvar ${id}obj = new MultiInput('$id', '${id}_multiInputContainer')";
+		$html .= "\n\tvar {$id}obj = new MultiInput('$id', '{$id}_multiInputContainer')";
 		$html .= "\n</script>\n";
 	}
 

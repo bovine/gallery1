@@ -103,7 +103,7 @@ if(!includeTemplate('navigator.tpl')) {
 			$mpContent = "\n\t\t". '<table align="center" cellpadding="0" cellspacing="0" class="g-nav-pages"><tr>';
 			if (isset($beginNextBlock)) {
 				$title = sprintf(gTranslate('core', "Jump to page %d"), $beginNextBlock);
-				$link = galleryLink("{$url}${navigator['pageVar']}=$beginNextBlock",
+				$link = galleryLink("{$url}{$navigator['pageVar']}=$beginNextBlock",
 				    '...', array('title' => $title,));
 				$mpContent .= "\n\t<td>$link</td>";
 			}
@@ -113,7 +113,7 @@ if(!includeTemplate('navigator.tpl')) {
 					$leftdot = gImage($ndl, "leftdot");
 				}
 				else {
-					$number = galleryLink("${url}${navigator['pageVar']}=$i", $i);
+					$number = galleryLink("{$url}{$navigator['pageVar']}=$i", $i);
 					if ($i-1 == $current) {
 						$leftdot = gImage($ndr, "leftdot");
 					}
@@ -135,7 +135,7 @@ if(!includeTemplate('navigator.tpl')) {
 
 			if (isset($endNextBlock)) {
 				$title = sprintf(gTranslate('core', "Jump to page %d"), $endNextBlock);
-				$link = galleryLink("{$url}${navigator['pageVar']}=$endNextBlock",
+				$link = galleryLink("{$url}{$navigator['pageVar']}=$endNextBlock",
 				    '...', array('title' => $title));
 				$mpContent .= "\n\t</td><td>$link";
 			}

@@ -146,12 +146,7 @@ class Abstract_User {
 	}
 
 	function getFullName() {
-		if (get_magic_quotes_gpc()) {
-			return stripslashes($this->fullname);
-		}
-		else {
-			return $this->fullname;
-		}
+		return $this->fullname;
 	}
 
 	function isAdmin() {

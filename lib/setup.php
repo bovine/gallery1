@@ -135,10 +135,10 @@ function form_password($key, $arr) {
 
 	$html = gInput('password', $key . '[0]', null, false, $arr['value'][0], array('addCheck' => true))
 		. '<br>'
-		. "<input type=\"password\" name=\"${key}[1]\" value=\"{$arr['value'][1]}\" $attrs> "
+		. "<input type=\"password\" name=\"{$key}[1]\" value=\"{$arr['value'][1]}\" $attrs> "
 		. gTranslate('common', "Please retype your password here")
-		. "\n<input type=\"hidden\" name=\"${key}[2]\" value=\"{$arr['value'][2]}\">"
-		. "\n<input type=\"hidden\" name=\"${key}[3]\" value=\"{$arr['value'][3]}\">";
+		. "\n<input type=\"hidden\" name=\"{$key}[2]\" value=\"{$arr['value'][2]}\">"
+		. "\n<input type=\"hidden\" name=\"{$key}[3]\" value=\"{$arr['value'][3]}\">";
 
 	return $html;
 }
@@ -206,7 +206,7 @@ function form_multiple_choice($key, $arr) {
 		if (is_array($arr["value"]) && in_array($item, $arr["value"])) {
 			$selected = "CHECKED";
 		}
-		$buf .= "\n\t<br><input name=\"${key}[]\" value=\"$item\" type=\"checkbox\" $selected>" . $value ;
+		$buf .= "\n\t<br><input name=\"{$key}[]\" value=\"$item\" type=\"checkbox\" $selected>" . $value ;
 	}
 
 	$buf .="</td></tr>";
@@ -271,7 +271,7 @@ function form_print_services($key, $arr) {
 		}
 
 		$checked = $value['checked'] ? ' checked' : '';
-		$html .= "\n\t\t<tr><td valign=\"top\">\n\t\t\t<input name=\"${key}[$item][checked]\" value=\"checked\" type=\"checkbox\"$checked><a href=\"${data['url']}\">${data['name']}</a>";
+		$html .= "\n\t\t<tr><td valign=\"top\">\n\t\t\t<input name=\"{$key}[$item][checked]\" value=\"checked\" type=\"checkbox\"$checked><a href=\"{$data['url']}\">{$data['name']}</a>";
 
 		if (!empty($data['desc'])) {
 			$html .= ' - ' . $data['desc'];
@@ -382,7 +382,7 @@ function array_constant($key, $value, $removeEmpty = false) {
 			continue;
 		}
 		else {
-			$html .= "\$gallery->app->${key}[] = \"{$item}\";\n";
+			$html .= "\$gallery->app->{$key}[] = \"{$item}\";\n";
 		}
 	}
 
@@ -1219,11 +1219,7 @@ function check_magic_quotes() {
 	$fail = array();
 	$success = array();
 	$warn = array();
-	if (!get_magic_quotes_gpc()) {
-		$success[] = gTranslate('common', "magic_quotes are off.");
-	} else {
-		$fail["fail-magic-quotes"] = true;
-	}
+	$success[] = gTranslate('common', "magic_quotes are off.");
 
 	return array($success, $fail, $warn);
 }
@@ -1412,13 +1408,7 @@ function array_stripslashes($subject) {
  * Jens Tkotz, 02/2004
 */
 function stripWQuotesON($mixed) {
-	if (get_magic_quotes_gpc()) {
-		return array_stripslashes($mixed);
-	}
-	else {
-		return $mixed;
-	}
-
+	return $mixed;
 }
 
 function array_urldecode($subject) {

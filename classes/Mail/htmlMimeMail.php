@@ -353,7 +353,7 @@ class htmlMimeMail
 	function _findHtmlImages($images_dir)
 	{
 		// Build the list of image extensions
-		while (list($key,) = each($this->image_types)) {
+		foreach (array_keys($this->image_types) as $key) {
 			$extensions[] = $key;
 		}
 
@@ -529,7 +529,7 @@ class htmlMimeMail
 	function buildMessage($params = array())
 	{
 		if (!empty($params)) {
-			while (list($key, $value) = each($params)) {
+			foreach ($params as $key => $value) {
 				$this->build_params[$key] = $value;
 			}
 		}
@@ -652,7 +652,13 @@ class htmlMimeMail
 	{
         preg_match_all('/(\s?\w*[\x80-\xFF]+\w*\s?)/', $input, $matches);
 		foreach ($matches[1] as $value) {
-            $replacement = preg_replace('/([\x20\x80-\xFF])/e', '"=" . strtoupper(dechex(ord("\1")))', $value);
+            $replacement = preg_replace_callback(
+                '/([\x20\x80-\xFF])/',
+                function ($matches) {
+                    return '=' . strtoupper(dechex(ord($matches[1])));
+                },
+                $value
+            );
 			$input = str_replace($value, '=?' . $charset . '?Q?' . $replacement . '?=', $input);
 		}
 
