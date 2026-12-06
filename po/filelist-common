@@ -1,5 +1,4 @@
 ../includes/definitions/albumProperties.php
-../includes/definitions/services.php
 ../lib/album.php
 ../lib/content.php
 ../lib/filesystem.php

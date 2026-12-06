@@ -5181,19 +5181,6 @@ msgstr ""
 msgid "Send Photo as eCard"
 msgstr ""
 
-#: ../view_photo.php:462
-msgid "Send photo to..."
-msgstr ""
-
-#: ../view_photo.php:465
-msgid "Print photo with..."
-msgstr ""
-
-#: ../view_photo.php:503
-#, php-format
-msgid "process this photo with %s"
-msgstr ""
-
 #: ../view_photo.php:546
 msgid "View Images:"
 msgstr ""

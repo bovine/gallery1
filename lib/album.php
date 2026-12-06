@@ -119,7 +119,6 @@ function createNewAlbum($parentName, $newAlbumName = '', $newAlbumTitle = '', $n
 		$gallery->album->fields["cols"]			= $parentAlbum->fields["cols"];
 		$gallery->album->fields["fit_to_window"]	= $parentAlbum->fields["fit_to_window"];
 		$gallery->album->fields["use_fullOnly"]		= $parentAlbum->fields["use_fullOnly"];
-		$gallery->album->fields["print_photos"]		= $parentAlbum->fields["print_photos"];
 		$gallery->album->fields['slideshow_type']	= $parentAlbum->fields['slideshow_type'];
 		$gallery->album->fields['slideshow_recursive']	= $parentAlbum->fields['slideshow_recursive'];
 		$gallery->album->fields['slideshow_length']	= $parentAlbum->fields['slideshow_length'];

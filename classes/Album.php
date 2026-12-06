@@ -61,7 +61,6 @@ class Album {
 		$this->fields["cols"] = $gallery->app->default["cols"];
 		$this->fields["fit_to_window"] = $gallery->app->default["fit_to_window"];
 		$this->fields["use_fullOnly"] = $gallery->app->default["use_fullOnly"];
-		$this->fields["print_photos"] = isset($gallery->app->default["print_photos"]) ? $gallery->app->default["print_photos"] : '';
 		$this->fields["use_exif"] = isset($gallery->app->use_exif) ? 'yes' : 'no';
 		$this->fields["guid"] = 0;
 
@@ -355,7 +354,6 @@ class Album {
 			'cols',
 			'fit_to_window',
 			'use_fullOnly',
-			'print_photos',
 			'display_clicks',
 			'item_owner_display',
 			'item_owner_modify',
@@ -431,17 +429,6 @@ class Album {
 			}
 		}
 
-		/* upgrade photo print services to new (1.5.1) format */
-		if ($this->version < 20) {
-			if ($this->fields['print_photos'] == 'none') {
-				$this->fields['print_photos'] = array();
-			}
-			else {
-				$this->fields['print_photos'] = array($this->fields['print_photos']);
-			}
-			$changed = true;
-		}
-
 		if ($this->version < 23) {
 			if ($this->fields['public_comments'] == 'yes') {
 				$everybody = $gallery->userDB->getEverybody();
@@ -515,58 +502,11 @@ class Album {
 			}
 		}
 
-		// Shutterfly now uses affiliate pricing - the donation option is unnecessary.
-		if ($this->version < 31) {
-			if (isset($this->fields['print_photos']['shutterfly']['donation'])) {
-				unset($this->fields['print_photos']['shutterfly']['donation']);
-			}
-
-			if (isset($this->fields['print_photos']['shutterfly']) &&
-			    !isset($this->fields['print_photos']['shutterfly']['checked'])) {
-				unset($this->fields['print_photos']['shutterfly']);
-			}
-		}
-
-		if ($this->version < 34) {
-			if (isset($this->fields['print_photos']['ezprints'])) {
-				if (isset($this->fields['print_photos']['ezprints']['checked'])) {
-					$this->fields['print_photos']['shutterfly']['checked'] = 'checked';
-				}
-				unset($this->fields['print_photos']['ezprints']);
-				$changed = true;
-			}
-		}
-
-		// In gallery 1.5.1 the Structure for print services was 'de-suck-ified' (quoted B.M.W.)
-		if ($this->version < 35) {
-			$tempArray = array();
-			if(!empty($this->fields['print_photos'])) {
-				foreach ($this->fields['print_photos'] as $service => $trash) {
-					$tempArray[] = $service;
-				}
-				$this->fields['print_photos'] = $tempArray;
-			}
-			$changed = true;
-		}
-
 		// Added field for ecards
 		if ($this->version < 36) {
 			if(!isset($this->fields['ecards'])) {
 				$this->fields['ecards'] = null;
 			}
-			$changed = true;
-		}
-
-		// In gallery 1.5.8 'fotoserve.com' was removed.
-		if ($this->version < 38) {
-			if(!empty($this->fields['print_photos'])) {
-				foreach($this->fields['print_photos'] as $nr => $service) {
-					if ($service == 'fotoserve') {
-						unset($this->fields['print_photos'][$nr]);
-					}
-				}
-			}
-
 			$changed = true;
 		}
 
@@ -2640,7 +2580,6 @@ class Album {
 				$nestedAlbum->fields['cols']			= $this->fields['cols'];
 				$nestedAlbum->fields['fit_to_window']		= $this->fields['fit_to_window'];
 				$nestedAlbum->fields['use_fullOnly']		= $this->fields['use_fullOnly'];
-				$nestedAlbum->fields['print_photos']		= $this->fields['print_photos'];
 				$nestedAlbum->fields['slideshow_type']		= $this->fields['slideshow_type'];
 				$nestedAlbum->fields['slideshow_recursive']	= $this->fields['slideshow_recursive'];
 				$nestedAlbum->fields['slideshow_length']	= $this->fields['slideshow_length'];

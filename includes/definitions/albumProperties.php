@@ -282,27 +282,6 @@ $properties = array(
 		'value'		=> $gallery->album->fields['use_exif'],
 		'skip'		=> (empty($gallery->app->use_exif)) ? true : false
 	),
-	'group_display_end' => array (
-		'type'		=> 'group_end'
-	),
-	'group_services_start' => array (
-		'type' =>	'group_start',
-		'name' =>	'group_services',
-		'default' =>	'none',
-		'title' =>	gTranslate('common', "Services"),
-		'desc' =>	''
-	),
-	'print_photos' => array(
-		'prompt'	=> gTranslate('common', "Which photo printing services<br>do you want to let visitors use?"),
-		'desc'		=> '',
-		'multiple_choices' => array(
-			'photoaccess'	=> '<a href="http://www.photoworks.com/" target="_blank">PhotoWorks</a>',
-			'shutterfly' 	=> '<a href="http://www.shutterfly.com/" target="_blank">Shutterfly</a>',
-			'fotokasten' 	=> '<a href="http://www.fotokasten.de/" target="_blank">Fotokasten</a>',
-			'mpush'	  	=> '<a href="http://www.mpush.cc/" target="_blank">mPush</a>'
-		),
-		'value'		=> $gallery->album->fields['print_photos']
-	),
 	'ecards' => array(
 		'prompt'	=> gTranslate('common', "Enable Ecards?"),
 		'desc'		=> '',
@@ -310,7 +289,7 @@ $properties = array(
 		'value'		=> isset($gallery->album->fields['ecards']) ? $gallery->album->fields['ecards'] : 'no',
 		'skip'		=> ($gallery->app->emailOn == 'yes') ? false : true
 	),
-	'group_services_end' => array (
+	'group_display_end' => array (
 		'type'		=> 'group_end'
 	),
 	'group_pollProperties_start' => array (

@@ -2262,23 +2262,6 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: ../setup/config_data.inc:1675
-msgid "Printing Services"
-msgstr ""
-
-#: ../setup/config_data.inc:1676
-msgid "Allow visitors to print photos directly from the album.  Fotokasten is a print service based in Germany so they are good for the European market. EZ Prints, PhotoWorks and Shutterfly are based in the United States. mPUSH is a service that allows you to send photos to cellular phones worldwide. All services will give a small donation to the Gallery project for every print you make. Using these services is a great way for you to help support this free software."
-msgstr ""
-
-#: ../setup/config_data.inc:1696
-msgid "Account for the mPUSH service"
-msgstr ""
-
-#: ../setup/config_data.inc:1697
-#, php-format
-msgid "If you want to use mPUSH cellular photo service you can either use your own account, or leave this to 'gallery'. Visit this link to %screate your own account%s."
-msgstr ""
-
 #: ../setup/config_data.inc:1703
 msgid "Enable Ecards?"
 msgstr ""

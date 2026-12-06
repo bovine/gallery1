@@ -475,7 +475,6 @@ $versions['includes/comments/commentHandling.inc.php']='16366';
 $versions['includes/definitions/albumProperties.php']='17806';
 $versions['includes/definitions/mime.mapping.php']='17206';
 $versions['includes/definitions/navIcons.php']='17806';
-$versions['includes/definitions/services.php']='17816';
 $versions['includes/ecard/templates/ecard_1.tpl']='17799';
 $versions['includes/ecard/templates/error.htm']='15408';
 $versions['includes/ecard/templates/leer.htm']='15408';

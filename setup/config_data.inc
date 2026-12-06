@@ -21,7 +21,6 @@
  */
 
 require_once(GALLERY_BASE . '/includes/stats/stats.inc.php');
-require_once(GALLERY_BASE . '/includes/definitions/services.php');
 
 $stats_choices = array();
 foreach ($stats['types'] as $key => $trash) {
@@ -1669,35 +1668,6 @@ $defaults = array(
 		'name' => 'group_options2',
 		'title' => gTranslate('config',"Options"),
 		'default' => 'none',
-	),
-	/* old .. needs to be fixed */
-	'print_photos' => array(
-		'prompt' => gTranslate('config',"Printing Services"),
-		'desc' => gTranslate('config',"Allow visitors to print photos directly from the album.  Fotokasten is a print service based in Germany so they are good for the European market. EZ Prints, PhotoWorks and Shutterfly are based in the United States. mPUSH is a service that allows you to send photos to cellular phones worldwide. All services will give a small donation to the Gallery project for every print you make. Using these services is a great way for you to help support this free software."),
-		'multiple_choices' => makeMultipleChoiceContent($services),
-		'value' => array(
-			'fotokasten' => array(
-				'checked' => true
-			),
-			'photoaccess' => array(
-				'checked' => true
-			),
-			'shutterfly' => array(
-				'checked' => true
-			),
-			'mpush' => array(
-				'checked' => true,
-				'account' => 'gallery'
-			),
-		),
-		'optional' => true
-	),
-	'mPUSHAccount' => array(
-		'prompt' => gTranslate('config',"Account for the mPUSH service"),
-		'desc' => sprintf(gTranslate('config',"If you want to use mPUSH cellular photo service you can either use your own account, or leave this to 'gallery'. Visit this link to %screate your own account%s."),
-		  '<a href="http://mpush.msolutions.cc/safe.php?p=Register&amp;ref=gallery" target="_blank">', '</a>'),
-		'value' => 'gallery',
-		'type' => 'text',
 	),
 	'ecards' => array(
 		'prompt' => gTranslate('config',"Enable Ecards?"),
