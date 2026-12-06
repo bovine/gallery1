@@ -32,7 +32,7 @@
 ** We assume setup/init.php was loaded !
 */
 
-require(GALLERY_BASE. '/Version.php');
+require_once(GALLERY_BASE. '/Version.php');
 $docs = galleryDocs() ? '<a href="'. galleryDocs() .'">'. gTranslate('config', "documentation") .'</a>' : gTranslate('config', "documentation");
 
 $error = 0;
