@@ -11,6 +11,7 @@ if (substr(PHP_OS, 0, 3) == 'WIN') {
 else {
 	require_once(dirname(dirname(dirname(__FILE__))) . '/platform/fs_unix.php');
 }
+require_once(dirname(dirname(dirname(__FILE__))) . '/Version.php');
 require_once(dirname(dirname(dirname(__FILE__))) . '/util.php');
 $GALLERY_EMBEDDED_INSIDE_TYPE = true;
 initLanguage(false);
