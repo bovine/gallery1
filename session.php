@@ -142,7 +142,7 @@ function createGallerySession($newSession = false) {
 		$gSessionVar = $gallery->app->sessionVar . "_" . md5($gallery->app->userDir);
 	}
 
-	if (isset($_SESSION[$gSessionVar]) && is_object($_SESSION[$gSessionVar])) {
+	if (isset($_SESSION[$gSessionVar])) {
 		/* Get a simple reference to the session container (for convenience) */
 		$gallery->session =& $_SESSION[$gSessionVar];
 

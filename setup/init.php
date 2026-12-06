@@ -52,9 +52,6 @@ else {
 require (GALLERY_BASE . '/Version.php');
 define('LOAD_SESSIONS', true);
 require (GALLERY_BASE . '/session.php');
-if (!isset($gallery->session) || !is_object($gallery->session)) {
-	createGallerySession();
-}
 require (GALLERY_BASE . '/lib/setup.php');
 
 // We can't set devMode until after config.php is loaded
