@@ -31,6 +31,10 @@
 
 require (dirname(__FILE__) . '/init.php');
 
+if (!isset($gallery->session->configForm) || !is_object($gallery->session->configForm)) {
+	$gallery->session->configForm = new GallerySession();
+}
+
 require (dirname(__FILE__) . '/config_data.inc');
 require (GALLERY_BASE . '/js/sectionTabs.js.php');
 
