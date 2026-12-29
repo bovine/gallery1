@@ -171,18 +171,12 @@ class Gallery_User extends Abstract_User {
 		}
 
 		/**
-		 * Code below is borrowed from G2 _generateAuthString()
+		 * Use a cryptographically secure random token instead of a
+		 * mt_rand() stream seeded from crc32(microtime()), which is
+		 * predictable and brute-forceable if the request time is known
+		 * (allows forging password-reset links).
 		 */
-		mt_srand(crc32(microtime()));
-
-		$rand = '';
-		for ($len = 64 ; strlen($rand) < $len ; ) {
-			$rand .= chr(!mt_rand(0,2) ? mt_rand(48,57) :
-			(!mt_rand(0,1) ? mt_rand(65,90) :
-			mt_rand(97,122)));
-		}
-
-		$rec_pass_hash = $rand;
+		$rec_pass_hash = bin2hex(random_bytes(32));
 		$this->recoverPassHash = md5($rec_pass_hash);
 
 		return makeGalleryHeaderUrl(
