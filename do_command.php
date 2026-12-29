@@ -40,7 +40,7 @@ if (!empty($return) &&
 	strncmp($return, $gUrlStripped, strlen($gUrlStripped)) != 0 &&
 	strncmp($return, $gallery->app->photoAlbumURL, strlen($gallery->app->photoAlbumURL)) != 0 &&
 	strncmp($return, $gallery->app->albumDirURL, strlen($gallery->app->albumDirURL)) != 0 &&
-	! isValidUrl($return))
+	! isValidGalleryUrl($return))
 {
 	die(gTranslate('core', 'Attempted security breach.'));
 
