@@ -62,7 +62,7 @@ class Gallery_UserDB extends Abstract_UserDB {
 				);
 			}
 
-			if (!@mkdir($userDir, 0777)) {
+			if (!@mkdir($userDir, 0700)) {
 				echo gallery_error(
 					"Gallery is unable to use/create the userdir. Please check the path to the albums folder and userdir in your config.php. You can't use the config wizard, as Gallery can't verify your useraccount."
 				);
