@@ -327,8 +327,6 @@ $constants =  array_merge(array(
 		'desc' => gTranslate('config',"Which method of uploading photos should be defaulted to for users who don't specify?"),
 		'choices' => array(
 			'form' => gTranslate('config',"Form-based Upload"),
-			'applet_mini' => gTranslate('config',"Mini-Applet"),
-			'applet' => gTranslate('config',"Full-Applet"),
 			'url' => gTranslate('config',"URL")
 			),
 		'value' => 'form',
@@ -1051,9 +1049,8 @@ $constants = array_merge($constants, array(
 	),
 	'slideshowMode' => array(
 		'prompt' => gTranslate('config',"Slideshow Mode"),
-		'desc' => gTranslate('config',"This allows you to set the default mode for the slideshow.  &quot;Java Applet&quot; requires that the user has the Java Runtime Environment installed in their browser, but allows for fullscreen viewing. &quot;JavaScript&quot; is supported by all modern browsers without extra plugins, but is more limited than the Java Applet."),
+		'desc' => gTranslate('config',"This allows you to set the default mode for the slideshow."),
 		'choices' => array(
-			'applet' => gTranslate('config',"Java Applet"),
 			'high' => gTranslate('config',"JavaScript")
 		),
 		'value' => 'high'
