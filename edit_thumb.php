@@ -105,25 +105,19 @@ if (isset($action)) {
 		}
 ?>
 
-<span>
-<?php echo gTranslate('core', "Choose which part of the image will compose your thumbnail:") ?>
-</span>
+<?php
+	/*
+	 * The "ImageCrop" Java applet (java/ImageTools.jar) this used to embed
+	 * is retired along with the rest of Gallery's Java-applet features --
+	 * see the comments in publish_xp.php/gallery_remote.php. No modern
+	 * browser still supports Java applets, and the jar it depended on has
+	 * been removed, so there's no fallback here beyond this message. Note:
+	 * the action=="doit" handling below this block is unchanged.
+	 */
+?>
+<?php echo gallery_error(gTranslate('core', "Custom thumbnail cropping is no longer supported.")) ?>
 
-<APPLET CODE="ImageCrop" WIDTH=460 HEIGHT=430 CODEBASE="<?php echo $gallery->app->photoAlbumURL .'/java' ?>" ARCHIVE="ImageTools.jar">
-  <PARAM NAME="type"   VALUE="application/x-java-applet;version=1.1.2">
-  <PARAM NAME=bgcolor  VALUE="<?php echo $bgcolor ?>">
-  <PARAM NAME=image    VALUE="<?php echo $photoURL ?>">
-  <PARAM NAME=image_w  VALUE="<?php echo $image_w ?>">
-  <PARAM NAME=image_h  VALUE="<?php echo $image_h ?>">
-  <PARAM NAME=crop_x   VALUE="<?php echo $t_x ?>">
-  <PARAM NAME=crop_y   VALUE="<?php echo $t_y ?>">
-  <PARAM NAME=crop_w   VALUE="<?php echo $t_w ?>">
-  <PARAM NAME=crop_h   VALUE="<?php echo $t_h ?>">
-  <PARAM NAME=submit   VALUE="<?php echo $submit ?>">
-  <PARAM NAME=crop_to_size  VALUE="<?php echo $gallery->album->fields["thumb_size"] ?>">
-</APPLET>
-
-<?php 
+<?php
 //    	-- we're not a go. abort! abort! ---
 	} else { 
 		echo gallery_error(gTranslate('core', "no album / index specified"));
