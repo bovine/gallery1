@@ -22,6 +22,21 @@
 
 require_once(dirname(__FILE__) . '/init.php');
 
+/*
+ * The Gallery Remote protocol (v1) handled by this file is retired. It's
+ * the server side of the standalone "Gallery Remote" Java desktop client
+ * and the in-page Java-applet uploader (see drawApplet() in
+ * lib/content.php), both unmaintained since Gallery 1 was abandoned and
+ * dependent on the Java browser plugin, which no modern browser supports.
+ * Stubbed out here, rather than deleted outright, so the endpoint stays
+ * harmlessly present for anyone who still has a client configured to hit
+ * it. The command-dispatch logic below is intentionally left in place
+ * for reference but is unreachable.
+ */
+header("Content-type: text/plain");
+echo "Gallery Remote support has been discontinued on this server.\n";
+exit;
+
 //---------------------------------------------------------
 //-- check that we are not being called from the browser --
 if (empty ($cmd)) {

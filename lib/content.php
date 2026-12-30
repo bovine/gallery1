@@ -158,6 +158,20 @@ function drawCommentAddForm($commenter_name = '', $cols = 50) {
 }
 
 function drawApplet($width, $height, $code, $archive, $album, $defaults, $overrides, $configFile, $errorMsg) {
+	/*
+	 * The Gallery Remote Java applet this used to embed is retired along
+	 * with gallery_remote.php/gallery_remote2.php -- see the comments
+	 * there. No modern browser still supports Java applets, and the
+	 * embed below also serialized the visitor's session cookie value
+	 * directly into the page's HTML source, which is unnecessary now
+	 * that the feature it supported is gone. $errorMsg is the same
+	 * "applets aren't supported, use another method" message callers
+	 * already pass in for browsers without the Java plugin, so it's a
+	 * natural fit here too.
+	 */
+	echo gallery_error($errorMsg);
+	return false;
+
 	global $gallery, $GALLERY_EMBEDDED_INSIDE, $GALLERY_EMBEDDED_INSIDE_TYPE;
 	global $_CONF;		// for geeklog
 	global $board_config;	// for phpBB2
