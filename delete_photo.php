@@ -58,6 +58,11 @@ if (!$gallery->user->canDeleteFromAlbum($gallery->album) &&
 $id = $item->getPhotoId();
 
 if (isset($formaction) && $formaction == 'delete') {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	if($GUID == $id) {
 		$gallery->album->deletePhoto($index);
 		$gallery->album->fields['guid'] = md5(uniqid(mt_rand(), true));	// Update guid to reflect change in album contents

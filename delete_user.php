@@ -31,6 +31,12 @@ if (!$gallery->user->isAdmin()) {
 }
 
 if (isset($formaction) && $formaction == 'delete') {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		printPopupStart(gTranslate('core', "Delete User"));
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	foreach($unames as $user) {
 		$gallery->userDB->deleteUserByUsername($user);
 	}
