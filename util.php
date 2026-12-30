@@ -39,6 +39,37 @@ require_once(dirname(__FILE__) . '/lib/messages.php');
 require_once(dirname(__FILE__) . '/lib/filetypes.php');
 
 /**
+ * Return the CSRF token for the current session, generating and storing
+ * one the first time it's needed. Forms that include this token (see
+ * makeFormIntro()) let a modifying script confirm that the submission
+ * actually originated from a page this application rendered, rather than
+ * from a form or script hosted elsewhere.
+ * @return string
+ */
+function getCSRFToken() {
+	if (empty($_SESSION['_csrf_token'])) {
+		$_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
+	}
+
+	return $_SESSION['_csrf_token'];
+}
+
+/**
+ * Check a CSRF token supplied by a request against the one stored in this
+ * session. Uses a timing-safe comparison so the check itself can't be used
+ * to guess the token a byte at a time.
+ * @param mixed $token
+ * @return bool
+ */
+function checkCSRFToken($token) {
+	if (empty($_SESSION['_csrf_token']) || !is_string($token) || $token === '') {
+		return false;
+	}
+
+	return hash_equals($_SESSION['_csrf_token'], $token);
+}
+
+/**
  * @Note: this function should only be called if init.php was loaded before!
  */
 function getRequestVar($str) {

@@ -40,6 +40,12 @@ if (!$gallery->user->canDeleteAlbum($gallery->album)) {
 }
 
 if (!empty($formaction) && $formaction == 'delete') {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		includeHtmlWrap("popup.footer");
+		exit;
+	}
+
 	if ($guid == $gallery->album->fields['guid']) {
 		$gallery->album->delete();
 	}

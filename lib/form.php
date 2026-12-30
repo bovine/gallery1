@@ -282,6 +282,11 @@ function makeFormIntro($target, $attrList = array(), $urlargs = array()) {
 		$form .= gInput('hidden', $key, null, false, $val, array('id' => $id));
 	}
 
+	// Carry a CSRF token on every form so a modifying script can confirm
+	// the submission actually came from a page we rendered (see
+	// getCSRFToken()/checkCSRFToken() in util.php).
+	$form .= gInput('hidden', '_csrf_token', null, false, getCSRFToken(), array('id' => '_csrf_token'));
+
 	return $form;
 }
 
