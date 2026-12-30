@@ -22,6 +22,16 @@
 
 require_once(dirname(__FILE__) . '/init.php');
 
+/*
+ * Retired along with publish_xp.php -- see the comment there. This page
+ * only ever documented that now-dead feature, so it's stubbed the same
+ * way rather than deleted outright.
+ */
+printPopupStart(gTranslate('core', "Publishing with Windows XP"), '', 'left');
+echo gTranslate('core', "Publishing from Windows XP is no longer supported.");
+includeHtmlWrap("popup.footer");
+exit;
+
 printPopupStart(gTranslate('core', "Publishing with Windows XP"), '', 'left');
 
 echo '<p class="desc">';

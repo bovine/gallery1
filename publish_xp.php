@@ -22,6 +22,21 @@
 
 require_once(dirname(__FILE__) . '/init.php');
 
+/*
+ * The Windows XP "Web Publishing Wizard" integration below is retired.
+ * That wizard was a Windows Explorer shell feature specific to Windows XP;
+ * it was removed starting with Windows Vista and Windows XP itself has
+ * been out of support since 2014, so there is no remaining legitimate
+ * client for this endpoint. It's stubbed out here, rather than deleted
+ * outright, to keep the URL harmlessly present for anyone who still has
+ * it registered. The logic below is intentionally left in place for
+ * reference but is unreachable.
+ */
+printPopupStart(gTranslate('core', "Windows XP publishing wizard"));
+echo gTranslate('core', "Publishing from Windows XP is no longer supported.");
+includeHtmlWrap("popup.footer");
+exit;
+
 list($uname, $password, $langid, $lcid, $cmd, $set_albumName, $setCaption, $newAlbumTitle, $createNewAlbum, $album ) =
 	getRequestVar(array('uname', 'password', 'langid', 'lcid', 'cmd', 'set_albumName', 'setCaption', 'newAlbumTitle', 'createNewAlbum', 'album'));
 
