@@ -52,6 +52,11 @@ $err = '';
 doctype();
 echo "\n<html>";
 if (isset($save)) {
+    if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+        showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+        exit;
+    }
+
     // Only allow dates which mktime() will operate on.
     // 1970-2037 (Windows and some UNIXes) -- 1970-2069 (Some UNIXes)
     // Two digit values between 0-69 mapping to 2000-2069 and 70-99 to 1970-1999

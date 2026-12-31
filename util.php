@@ -670,6 +670,11 @@ function doCommand($command, $args = array(), $returnTarget = '', $returnArgs = 
 		$args["return"] = urlencode(makeGalleryHeaderUrl($returnTarget, $returnArgs));
 	}
 	$args["cmd"] = $command;
+	// do_command.php's actions are invoked as plain links, not forms, so
+	// they can't carry a token via makeFormIntro(); carry it on the URL
+	// instead so do_command.php can still verify the request came from a
+	// page we rendered. See getCSRFToken()/checkCSRFToken() above.
+	$args["_csrf_token"] = getCSRFToken();
 	return makeGalleryUrl("do_command.php", $args);
 }
 

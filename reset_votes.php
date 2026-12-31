@@ -42,6 +42,11 @@ if (!$gallery->user->canDeleteFromAlbum($gallery->album) &&
 }
 
 if (!empty($confirm)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	$gallery->album->fields['votes'] = array();
 	$gallery->album->save(array(i18n("All votes removed")));
 	dismissAndReload();

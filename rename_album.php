@@ -41,6 +41,12 @@ if (!isset($useLoad)) {
 $albumDB = new AlbumDB(FALSE);
 
 if (!empty($newName)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		includeHtmlWrap("popup.footer");
+		exit;
+	}
+
 	$dismiss = 0;
 
 	$newNameOrig = $newName;

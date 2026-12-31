@@ -47,7 +47,19 @@ if (!empty($return) &&
 }
 
 if(isset($index) && !isValidGalleryInteger($index)) {
-	die(gTranslate('core', 'Attempted security breach.'));	
+	die(gTranslate('core', 'Attempted security breach.'));
+}
+
+/*
+ * Every command below is state-changing, and (unlike the other scripts
+ * patched for CSRF) is invoked as a plain link rather than a submitted
+ * form -- see doCommand()/showChoice2() in util.php/lib/form.php, which
+ * carry a CSRF token on the URL for exactly this reason. Requiring POST
+ * here would break that existing GET-based navigation, so this checks
+ * the token only, not the request method.
+ */
+if (!empty($cmd) && !checkCSRFToken(getRequestVar('_csrf_token'))) {
+	die(gTranslate('core', 'Attempted security breach.'));
 }
 
 /* This is used for deleting comments from stats.php */

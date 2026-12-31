@@ -54,6 +54,13 @@ if (!$gallery->user->canWriteToAlbum($gallery->album)) {
 	exit;
 }
 
+if (((!empty($newAlbum) && $newAlbum != "0") || isset($newIndex)) &&
+	($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token')))) {
+	printPopupStart(gTranslate('core', "Move item"));
+	showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+	exit;
+}
+
 $numPhotos = $gallery->album->numPhotos(1);
 
 if((!empty($startPhoto) && $startPhoto < 1) ||

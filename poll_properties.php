@@ -35,6 +35,11 @@ if (!$gallery->user->canWriteToAlbum($gallery->album)) {
 
 $error = '';
 if (!empty($apply)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	for ($i = 0; $i < $gallery->album->getPollScale() ; $i++) {
 		//convert values to numbers
 		$nv_pairs[$i]["value"] = 0+$nv_pairs[$i]["value"];
