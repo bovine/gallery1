@@ -61,6 +61,13 @@ if (!isset($full) || (isset($full) && !$gallery->album->isResized($index))) {
 	$full = NULL;
 }
 
+if ((!empty($create) || !empty($update) || !empty($delete)) &&
+	($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token')))) {
+	printPopupStart(gTranslate('core', "Imagemaps"));
+	showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+	exit;
+}
+
 if(!empty($create)) {
 	list($xvals, $yvals, $url, $text) =
 		getRequestVar(array('xvals', 'yvals', 'areaurl', 'areatext'));

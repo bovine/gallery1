@@ -368,6 +368,14 @@ function showChoice2($target, $args, $popup = true) {
 		$args['type'] = 'popup';
 	}
 
+	if ($target == 'do_command.php') {
+		// do_command.php's actions are invoked as plain links, not forms;
+		// carry the CSRF token on the URL so it can still verify the
+		// request came from a page we rendered. See
+		// getCSRFToken()/checkCSRFToken() in util.php.
+		$args['_csrf_token'] = getCSRFToken();
+	}
+
 	return makeGalleryUrl($target, $args);
 }
 

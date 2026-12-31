@@ -48,7 +48,13 @@ if($gallery->user->canAddComments($gallery->album)) {
 	$maxlength = isset($gallery->app->comments_length) ? $gallery->app->comments_length : 0;
 
 	if (isset($save)) {
-		if (empty($commenter_name) || empty($comment_text)) {
+		if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+			$comment_messages[] = array(
+				'type' => 'error',
+				'text' => gTranslate('core', "Wrong call! Please try again, and/or contact your admin.")
+			);
+		}
+		elseif (empty($commenter_name) || empty($comment_text)) {
 			$comment_messages[] = array(
 				'type' => 'error',
 				'text' => gTranslate('core', "Name and comment are both required to save a new comment!")

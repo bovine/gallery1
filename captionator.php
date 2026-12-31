@@ -49,6 +49,11 @@ if (!isset($perPage)) {
 
 #-- save the captions from the previous page ---
 if (isset($save) || isset($next) || isset($prev)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		echo gallery_error(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	if ($captionedAlbum != $gallery->album->fields['name']) {
 		echo gallery_error(gTranslate('core', "Captioned album does not match current album - aborting changes!"));
 		echo '<br><br>';

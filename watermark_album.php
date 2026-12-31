@@ -69,6 +69,11 @@ if (isset($save) || isset($preview)) {
 
 	if(empty($notice_messages)) {
 		if (isset($save)) {
+			if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+				showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+				exit;
+			}
+
 			echo gallery_info(gTranslate('core', "Watermarking album... (this may take a while)"));
 			my_flush();
 			set_time_limit($gallery->app->timeLimit);

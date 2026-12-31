@@ -69,6 +69,11 @@ if (isset($newAlbum) && $newAlbum == "0") {
 }
 
 if (isset($postAlbum)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	for ($i = $startPhoto; $i <= $endPhoto; $i++) {
 		if (!$gallery->album->isAlbum($i)) {
 			$myphoto	= $gallery->album->getPhoto($i);

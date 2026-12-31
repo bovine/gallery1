@@ -45,6 +45,11 @@ if (!$gallery->user->isAdmin() &&
 }
 
 if (isset($save) && $ownerUid) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	// In case an invalid userid was given, this sets the new owner to nobody.
 	$newOwner	= $gallery->userDB->getUserByUid($ownerUid);
 	$newOwnerUid	= $newOwner->getUid();

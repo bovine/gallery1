@@ -118,6 +118,11 @@ if (!empty($submit) && $gallery->user->canWriteToAlbum($gallery->album) &&
     !empty($comment_index) &&
     !empty($index) && $comment_index[$index])
 {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	$saveMsg = '';
 	/* First we reverse the index array, as we want to delete backwards */
 	foreach(array_reverse($comment_index, true) as $com_index => $trash) {

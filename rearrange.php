@@ -30,6 +30,11 @@ if (!isset($gallery->album) || !$gallery->user->canWriteToAlbum($gallery->album)
 $rearrList = getRequestVar('rearrList');
 
 if (!empty($rearrList)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	$gallery->album->rearrangePhotos(explode(',',$rearrList));
 	$gallery->album->save(array(i18n("Images rearranged")));
 	dismissAndReload();

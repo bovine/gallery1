@@ -44,6 +44,11 @@ printPopupStart(sprintf(gTranslate('core', "Rebuilding Thumbnails: %s"), $galler
 echo '<p align="center">' . $gallery->album->getHighlightAsThumbnailTag() . '</p>';
 
 if(!empty($recreate)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	$gallery->album->makeThumbnails($recursive);
 	$gallery->album->save(array('Thumbnails recreated'));
 	echo '<script type="text/javascript">opener.location.reload();</script>';

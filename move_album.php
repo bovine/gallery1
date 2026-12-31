@@ -53,6 +53,13 @@ else {
 /* Read the album list */
 $albumDB = new AlbumDB(FALSE);
 
+if ((isset($newParentAlbumName) || isset($newIndex)) &&
+	($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token')))) {
+	showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+	includeHtmlWrap("popup.footer");
+	exit;
+}
+
 // Moving album to a nested location
 if (isset($newParentAlbumName) && $reorder == 0) {
 	if ($gallery->album->fields['name'] != $newParentAlbumName) {

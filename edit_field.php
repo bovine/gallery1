@@ -43,6 +43,13 @@ if (!$gallery->user->canChangeTextOfAlbum($gallery->album)) {
 }
 
 if (isset($save)) {
+    if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+        printPopupStart(gTranslate('core', "Edit texts"));
+        showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+        includeHtmlWrap("popup.footer");
+        exit;
+    }
+
     $gallery->album->fields[$field] = $data;
     $gallery->album->save(array(i18n("%s modified"), $field));
 

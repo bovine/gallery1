@@ -73,6 +73,14 @@ foreach ($gallery->userDB->getUidList() as $uid) {
 
 asort($uAll);
 
+if ((!empty($submit) || !empty($save)) &&
+	($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token')))) {
+	printPopupStart(gTranslate('core', "Album Permissions"));
+	showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+	includeHtmlWrap("popup.footer");
+	exit;
+}
+
 /* User pressed an arrow button */
 if (!empty($submit) && is_array($submit)) {
 	foreach ($submit as $perm => $action) {

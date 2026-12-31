@@ -92,6 +92,11 @@ if($gallery->album->getAllImageAreas($index)) {
 }
 
 if (!empty($newsize) && ! isset($error)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	if ($index == 0) {
 		$gallery->album->resizeAllPhotos($newsize, $resize_file_size, $resize_recursive);
 	}

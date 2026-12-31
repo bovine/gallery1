@@ -45,6 +45,11 @@ if (!empty($confirm) &&
     (empty($albumsFirst) || $albumsFirst == -1 || $albumsFirst == 1) &&
     ($order == -1 || $order == 1))
 {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !checkCSRFToken(getRequestVar('_csrf_token'))) {
+		showInvalidReqMesg(gTranslate('core', "Wrong call! Please try again, and/or contact your admin."));
+		exit;
+	}
+
 	if (!strcmp($sort, "random")) {
 		$gallery->album->shufflePhotos();
 		$gallery->album->save(array(i18n("Album resorted")));
